@@ -113,7 +113,7 @@ def staging_backup(
     # load backup
     data = backup_path.load()
     if data is None:
-        logger.error('failure to load "{backup_path.backup}"')
+        logger.error(f'failure to load "{backup_path.backup}"')
         return None
     # update backup
     commit_target = backup_repository.update(data)
