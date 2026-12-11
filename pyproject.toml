@@ -12,7 +12,6 @@ dependencies = [
     "fake-useragent>=2.2.0",
     "jsonschema>=4.26.0",
     "requests>=2.34.2",
-    "toml>=0.10.2",
 ]
 
 [dependency-groups]
@@ -23,7 +22,6 @@ dev = [
     "pylint>=4.2.0",
     "types-jsonschema>=4.26.0.20261006",
     "types-requests>=2.33.0.20261030",
-    "types-toml>=0.10.8.20260518",
 ]
 
 [project.scripts]
