@@ -5,12 +5,12 @@ import datetime
 import logging
 import pathlib
 import re
+import tomllib
 from typing import Any, Literal, Optional, Self, get_args
 
 import dacite
 import fake_useragent
 import jsonschema
-import toml
 
 from ._backup import BackupArchive, PageOrder
 from ._git import Git
@@ -423,8 +423,8 @@ def load_config(
     logger = logger or logging.getLogger(__name__)
     # load TOML
     logger.info(f'load config from "{path}"')
-    with path.open(encoding="utf-8") as file:
-        loaded = toml.load(file)
+    with path.open(mode="br") as file:
+        loaded = tomllib.load(file)
     logger.debug(f"loaded toml: {repr(loaded)}")
     # JSON Schema validation
     _validator().validate(instance=loaded)
