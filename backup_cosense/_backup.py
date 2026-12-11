@@ -373,7 +373,7 @@ class BackupRepository:
         if data is not None:
             # check if pages are sorted
             if data.is_pages_sorted(self._page_order) is False:
-                self._logger.warn(
+                self._logger.warning(
                     f"loaded backup pages are not sorted by {self._page_order}"
                 )
             self._data = data
